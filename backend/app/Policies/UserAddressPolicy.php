@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Policies;
+
+use App\Models\User;
+use App\Models\UserAddress;
+
+/**
+ * Ensures users can only view, modify, set default, or delete their own addresses.
+ */
+class UserAddressPolicy
+{
+    public function view(User $user, UserAddress $address): bool
+    {
+        return (int) $address->user_id === (int) $user->id;
+    }
+
+    public function update(User $user, UserAddress $address): bool
+    {
+        return (int) $address->user_id === (int) $user->id;
+    }
+
+    public function delete(User $user, UserAddress $address): bool
+    {
+        return (int) $address->user_id === (int) $user->id;
+    }
+}
